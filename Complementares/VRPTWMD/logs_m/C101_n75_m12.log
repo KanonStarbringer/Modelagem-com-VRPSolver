@@ -1,0 +1,366 @@
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GIT VERSION RCSP: 
+GIT BRANCH: 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+VRPSolver v0.6.16, 10/11/2025, © Inria Bordeaux, France, vrpsolver.math.u-bordeaux.fr
+      Corresponds to the solver by Pessoa, Sadykov, Uchoa and Vanderbeck (2020)
+                 Paper: dx.doi.org/10.1007/s10107-020-01523-z
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GIT VERSION BAPCOD: a7cb21f19424236c9d0da5dcf94961797a519470
+GIT BRANCH: main
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   BaPCod v0.84, 10/11/2025, © Inria Bordeaux, France, bapcod.math.u-bordeaux.fr 
+           THIS CODE IS PROVIDED AS IS, USE IT AT YOUR OWN RISK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+--- MAIN PARAMETERS ---
+GlobalTimeLimitInTick = 360000
+GlobalTimeLimit = 3600
+ClockType = 0
+MaxNbOfBBtreeNodeTreated = 100000
+optimalityGapTolerance = 1e-06
+relOptimalityGapTolerance = 1e-09
+ApplyPreprocessing = false
+PreprocessVariablesLocalBounds = false
+treeSearchStrategy = 1
+OpenNodesLimit = 1000
+DEFAULTPRINTLEVEL = 0
+--- MIP SOLVER PARAMETERS ---
+solverName = CPLEX_SOLVER
+MipSolverMaxBBNodes = 2000000
+MipSolverMaxTime = 360000
+MipSolverMultiThread = 1
+--- COLUMN GENERATION PARAMETERS ---
+SolverSelectForMast = a
+  colGenSubProbSolMode = customSolver
+mastInitMode = localArtCol
+ArtVarPenaltyUpdateFactor = 2
+ArtVarMaxNbOfPenaltyUpdates = 5
+MaxNbOfStagesInColGenProcedure = 3
+GenerateProperColumns = false
+InsertAllGeneratedColumnsInFormRatherThanInPool = true
+InsertNewNonNegColumnsDirectlyInFormRatherThanInPool = true
+ColumnCleanupThreshold = 10000
+ColumnCleanupRatio = 0.66
+ReducedCostFixingThreshold = 0.9
+--- CUT GENERATION PARAMETERS ---
+MasterCuttingPlanesDepthLimit = 1000
+MaxNbOfCutGeneratedAtEachIter = 1000
+CutTailingOffThreshold = 0.015
+CutTailingOffCounterThreshold = 3
+CutCleanupThreshold = 1
+CutCleanupRatio = 0.66
+ColGenSpRelaxationImprovementPriority = 0
+--- STABILIZATION PARAMETERS ---
+colGenDualPriceSmoothingAlphaFactor = 1
+colGenDualPriceSmoothingBetaFactor = 0
+colGenStabilizationFunctionType = none
+colGenProximalStabilizationRule = undefined
+StabilFuncKappa = 1
+colGenStabilizationMaxTreeDepth = 10000
+StabilizationMinPhaseOfStage = 0
+--- PRIMAL HEURISTIC PARAMETERS ---
+UseInitialPrimalHeur = false
+MaxTimeForRestrictedMasterIpHeur = -1
+CallFrequencyOfRestrictedMasterIpHeur = 5
+MIPemphasisInRestrictedMasterIpHeur = 1
+PolishingAfterTimeInRestrictedMasterIpHeur = -1
+DivingHeurUseDepthLimit = -1
+CallFrequencyOfDivingHeur = 1
+LeastFractional
+Closest2RoundUp
+LeastGreedyCost
+LeastCost
+FixIntValBeforeRoundingHeur = true
+MaxNbOfCgIteDuringRh = 5000
+MaxLDSbreadth = 0
+MaxLDSdepth = 0
+DivingHeurStopsWithFirstFeasSol = false
+DivingHeurPreprocessBeforeChoosingVar = false
+StrongDivingCandidatesNumber = 1
+EvalAlgParamsInDiving = max#cand. = 1 max#cg.iters = 10000 min.lvl.sp.restr. = 1 min#cut.rounds = 0 max#cut.rounds = 0 red.cost.fix&enum. = false tree.size.ratio = 1
+LocalSearchHeurUseDepthLimit = -1
+LeastFractional
+Closest2RoundUp
+LeastGreedyCost
+LeastCost
+MaxFactorOfColFixedByLocalSearchHeur = 0.8
+MaxLocalSearchIterationCounter = 3
+--- STRONG BRANCHING PARAMETERS ---
+SimplifiedStrongBranchingParameterisation = true
+StrongBranchingPhaseOneCandidatesNumber = 100
+StrongBranchingPhaseOneTreeSizeEstimRatio = 0.2
+StrongBranchingPhaseTwoCandidatesNumber = 3
+StrongBranchingPhaseTwoTreeSizeEstimRatio = 0.02
+SafeDualBoundScaleFactor = -1
+StrongBranchingPhaseOne = max#cand. = 100 max#cg.iters = 0 min.lvl.sp.restr. = 0 min#cut.rounds = 0 max#cut.rounds = 0 red.cost.fix&enum. = false tree.size.ratio = 0.2
+StrongBranchingPhaseTwo = max#cand. = 3 max#cg.iters = 10000 min.lvl.sp.restr. = 1 min#cut.rounds = 0 max#cut.rounds = 0 red.cost.fix&enum. = false tree.size.ratio = 0.02
+StrongBranchingPhaseThree = max#cand. = 1 max#cg.iters = 10000 min.lvl.sp.restr. = 0 min#cut.rounds = 0 max#cut.rounds = 10000 red.cost.fix&enum. = true tree.size.ratio = 1
+StrongBranchingPhaseFour =not active
+--- DEBUG OUTPUT PARAMETERS ---
+printMasterPrimalSols = 0
+--- VRPSOLVER PARAMETERS ---
+RCSPstopCutGenTimeThresholdInPricing = 10
+RCSPhardTimeThresholdInPricing = 25
+RCSPredCostFixingTimeThreshold = 100
+RCSPnumberOfBucketsPerVertex = 25
+RCSPdynamicBucketSteps = 1
+RCSPuseBidirectionalSearch = 2
+RCSPapplyReducedCostFixing = 1
+RCSPmaxNumOfColsPerIteration = 30
+RCSPmaxNumOfColsPerExactIteration = 150
+RCSPmaxNumOfLabelsInEnumeration = 500000
+RCSPmaxNumOfLabelsInHeurEnumeration = 0
+RCSPmaxNumOfEnumeratedSolutions = 5000000
+RCSPmaxNumOfEnumSolutionsForMIP = 10000
+RCSPmaxNumOfEnumSolsForEndOfNodeMIP = 10000
+RCSPinitNGneighbourhoodSize = 8
+RCSPmaxNGneighbourhoodSize = 8
+RCSPrankOneCutsMaxNumRows = 5
+RCSPrankOneCutsMaxNumPerRound = 100
+RCSPrankOneCutsMemoryType = 0
+RCSPrankOneCutsLSnumIterations = 1000
+RCSPallowRoutesWithSameVerticesSet = true
+RCSPredCostFixingFalseGap = 0
+SafeDualBoundScaleFactor = -1
+RCSPmaxNumOfLabelsInHeurEnumeration = 0
+MaxNumEnumSolsInRestrictedMasterIpHeur = 5000
+
+prName & bcTimeMain \\ 
+New model incumbent solution 92873, TIME = 0h0m0s20t = 20
+RCSP solver info : size of non-robust cut bitmask in a label is 640 bits
+Bucket steps were recalculated for graph G_0 : [40, 248]
+RCSP solver info : non-symmetric case as the reverse arc for 0->75 does not exist
+Bidirectional border value is initialised to 100
+RCSP solver info : number of forw. reachable buckets / buck. strongly connected components is 145( 5.25362% ) / 145( 100% )
+RCSP solver info : number of back. reachable buckets / buck. strongly connected components is 151( 5.47101% ) / 151( 100% )
+RCSP solver info: std. label size is 64, ext. label size is 144
+Bucket steps were recalculated for graph G_1 : [40, 248]
+RCSP solver info : non-symmetric case as the reverse arc for 0->75 does not exist
+Bidirectional border value is initialised to 100
+RCSP solver info : number of forw. reachable buckets / buck. strongly connected components is 145( 5.25362% ) / 145( 100% )
+RCSP solver info : number of back. reachable buckets / buck. strongly connected components is 151( 5.47101% ) / 151( 100% )
+RCSP solver info: std. label size is 64, ext. label size is 144
+RCSP solver info: sparse network detected
+Bucket steps were recalculated for graph G_2 : [40, 248]
+RCSP solver info : non-symmetric case as the reverse arc for 0->75 does not exist
+Bidirectional border value is initialised to 100
+RCSP solver info : number of forw. reachable buckets / buck. strongly connected components is 1702( 26.4368% ) / 1702( 100% )
+RCSP solver info : number of back. reachable buckets / buck. strongly connected components is 2569( 39.9037% ) / 2569( 100% )
+RCSP solver info: std. label size is 64, ext. label size is 144
+Generating neighbourhoods for rank-1 cuts separation
+Building structures for 4- and 5-row rank-1 packing cut separation...done!
+lm-1Rank cuts separator: subproblem dependent rank-1 cuts memory will be used, as the vertices set is not the same in subproblems 
+lm-1Rank cuts separator: precomputing of necessary data may take a lot of memory and time due to a large number of vertices
+Model is built TIME = 0h0m0s36t = 36
+************************************************************************************************
+**** BaB tree root node
+**** Local DB = -1e+12, global bounds : [ -1e+12 , 92873 ], TIME = 0h0m0s37t = 37
+**** 1 open nodes, 0 columns (0 active), 0 dyn. constrs. (0 active), 157 art. vars. (157 active)
+************************************************************************************************
+--------------------------------------------------------------------------
+BaPCod info : first we run the root node with rank-1 cuts with node memory
+--------------------------------------------------------------------------
+#<DWph=2> <it=  1> <et=0.38> <Mt= 0.00> <Spt= 0.00> <nCl= 30> <al=0.00> <DB=-8232270.9000> <Mlp=8358570.9000> <PB=92873.01> 
+#<DWph=2> <it=  2> <et=0.38> <Mt= 0.00> <Spt= 0.00> <nCl= 29> <al=0.50> <DB=-9500035.9380> <Mlp=5818690.8240> <PB=92873.01> 
+#<DWph=2> <it=  3> <et=0.39> <Mt= 0.00> <Spt= 0.01> <nCl= 23> <al=0.50> <DB=-10430213.6400> <Mlp=3943335.4200> <PB=92873.01> 
+#<DWph=2> <it=  4> <et=0.39> <Mt= 0.00> <Spt= 0.00> <nCl= 25> <al=0.50> <DB=-11069792.3120> <Mlp=2620678.0760> <PB=92873.01> 
+#<DWph=2> <it=  5> <et=0.40> <Mt= 0.00> <Spt= 0.00> <nCl= 20> <al=0.50> <DB=-11559625.5660> <Mlp=1628936.5680> <PB=92873.01> 
+#<DWph=2> <it=  6> <et=0.40> <Mt= 0.00> <Spt= 0.01> <nCl= 21> <al=0.50> <DB=-7869420.5640> <Mlp=748575.6720> <PB=92873.01> 
+#<DWph=2> <it=  7> <et=0.41> <Mt= 0.00> <Spt= 0.00> <nCl=  3> <al=0.00> <DB=183453.6120> <Mlp=202953.6120> <PB=92873.01> 
+#<DWph=2> <it=  8> <et=0.43> <Mt= 0.00> <Spt= 0.01> <nCl=  4> <al=0.40> <DB=67533.6120> <Mlp=202503.6120> <PB=92873.01> 
+#<DWph=2> <it=  9> <et=0.45> <Mt= 0.00> <Spt= 0.01> <nCl=  0> <al=0.00> <DB=202503.6120> <Mlp=202503.6120> <PB=92873.01> 
+ Artificial variables in the solution : decreasing phase of stage 
+#<DWph=1> <it= 10> <et=0.46> <Mt= 0.00> <Spt= 0.00> <nCl= 13> <al=0.30> <DB=-8088867.2880> <Mlp=202503.6120> <PB=92873.01> 
+<DWph=1> <it= 11> <et=0.48> <Mt= 0.00> <Spt= 0.00> <nCl=  3> <al=0.30> <DB=-2361933.0864> <Mlp=93003.0000> <PB=92873.01> 
+<DWph=1> <it= 12> <et=0.48> <Mt= 0.00> <Spt= 0.01> <nCl=  1> <al=0.30> <DB=-643568.8259> <Mlp=92873.0000> <PB=92873> 
+<DWph=1> <it= 13> <et=0.49> <Mt= 0.00> <Spt= 0.00> <nCl=  0> <al=0.00> <DB=92873.0000> <Mlp=92873.0000> <PB=92873> 
+    RCSP exact solver info for graph G_0 : TT = 0.000343, pt = 1.2e-05, dt = 2.9e-05, ct = 2e-06, ndl = 152', bdl = 0', odf = 76', bdch = 0', odch = 0', lcp = 0'
+    RCSP exact solver info for graph G_1 : TT = 0.000272, pt = 1e-05, dt = 2.4e-05, ct = 1e-06, ndl = 152', bdl = 0', odf = 76', bdch = 0', odch = 0', lcp = 0'
+    RCSP exact solver info for graph G_2 : TT = 0.002777, pt = 8.7e-05, dt = 0.002016, ct = 7e-06, ndl = 2678', bdl = 11729', odl = 1581', odf = 6948', bsi = 288', bdch = 49219', odch = 2593', lcp = 9666', #sols = 150
+    RCSP exact solver info for graph G_0 : TT = 0.000238, pt = 9e-06, dt = 1.8e-05, ct = 2e-06, ndl = 152', bdl = 0', odf = 76', bdch = 0', odch = 0', lcp = 0'
+    RCSP exact solver info for graph G_1 : TT = 0.000248, pt = 9e-06, dt = 2e-05, ct = 3e-06, ndl = 152', bdl = 0', odf = 76', bdch = 0', odch = 0', lcp = 0'
+    RCSP exact solver info for graph G_2 : TT = 0.002311, pt = 8e-05, dt = 0.001705, ct = 9e-06, ndl = 2678', bdl = 11729', odl = 1581', odf = 6948', bsi = 288', bdch = 49219', odch = 2593', lcp = 9666', #sols = 150
+<DWph=0> <it= 14> <et=0.52> <Mt= 0.00> <Spt= 0.04> <nCl= 42> <al=0.00> <DB=92873.0000> <Mlp=92873.0000> <PB=92873> 
+RCSP solver dynamic params and stats :  bidir.bord. = 100 aver.obdmd = 0.993421 aver.buck.num. = 18.1579
+@@ 1 0 92873 2.55e-05 3.1e-05 100 0.52
+RCSP solver dynamic params and stats :  bidir.bord. = 100 aver.obdmd = 0.993421 aver.buck.num. = 18.1579
+@@ 1 0 92873 2.4e-05 2.5e-05 100 0.53
+RCSP solver dynamic params and stats :  bidir.bord. = 105 aver.obdmd = 3.95418 aver.buck.num. = 12.8247
+@@ 1 0 92873 0.0018685 0.002023 42.1872 0.53
+ColGenEvalAlg final dual bound: 92873 (rounded: 92873)
+New model incumbent solution 92873, TIME = 0h0m0s54t = 54
+************************************************************************************************
+Search is finished, global bounds : [ 92873 , 92873 ], TIME = 0h0m0s55t = 55
+************************************************************************************************
+[32mBaPCod : solution defined.[00m
+statistics_cols: instance & :Optimal & cutoff & :bcRecRootDb & :bcTimeRootEval & :bcCountNodeProc & :bcRecBestDb & :bcRecBestInc & :bcTimeMain \\
+statistics: C101_n75_m12 & 1 & 92873.01 & 92873.00 & 0.54 & 1 & 92873.00 & 92873 & 0.55 \\
+Custo ótimo: 92873.0
+veículo com 3 entregador(es):
+  parking 5: chega 170, sai 587   a pé: P5 - 56 - 53 - 48 - 57 - P5 | P5 - 49 - 52 - 50 - 51 - P5 | P5 - 59 - 58 - 54 - 55 - P5
+  parking 4: chega 621, sai 1029   a pé: P4 - 36 - 38 - 43 - 41 - P4 | P4 - 47 - 44 - 37 - 40 - P4 | P4 - 42 - 45 - 46 - 39 - P4
+  volta ao depósito em 1048   dist. veículo 38, a pé 87, custo 1767
+veículo com 3 entregador(es):
+  parking 39: chega 16, sai 427   a pé: P39 - 463 - 465 - 456 - 467 - P39 | P39 - 461 - 457 - 459 - 460 - P39 | P39 - 466 - 458 - 462 - 464 - P39
+  parking 42: chega 448, sai 850   a pé: P42 - 501 - 492 - 496 - 503 - P42 | P42 - 493 - 499 - 497 - 502 - P42 | P42 - 500 - 494 - 498 - 495 - P42
+  volta ao depósito em 870   dist. veículo 40, a pé 76, custo 1776
+veículo com 3 entregador(es):
+  parking 18: chega 10, sai 430   a pé: P18 - 206 - 211 - 207 - 204 - P18 | P18 - 208 - 213 - 215 - 205 - P18 | P18 - 212 - 214 - 209 - 210 - P18
+  parking 26: chega 449, sai 863   a pé: P26 - 310 - 300 - 308 - 309 - P26 | P26 - 301 - 306 - 303 - 307 - P26 | P26 - 304 - 302 - 305 - 311 - P26
+  volta ao depósito em 883   dist. veículo 40, a pé 92, custo 1792
+veículo com 3 entregador(es):
+  parking 58: chega 12, sai 432   a pé: P58 - 692 - 693 - 684 - 689 - P58 | P58 - 695 - 687 - 694 - 685 - P58 | P58 - 690 - 691 - 686 - 688 - P58
+  parking 62: chega 450, sai 855   a pé: P62 - 741 - 732 - 736 - 738 - P62 | P62 - 740 - 735 - 739 - 733 - P62 | P62 - 734 - 737 - 743 - 742 - P62
+  volta ao depósito em 877   dist. veículo 44, a pé 72, custo 1812
+veículo com 3 entregador(es):
+  parking 3: chega 15, sai 426   a pé: P3 - 25 - 24 - 31 - 28 - P3 | P3 - 32 - 26 - 33 - 35 - P3 | P3 - 27 - 29 - 34 - 30 - P3
+  parking 9: chega 448, sai 889   a pé: P9 - 96 - 99 - 107 - 98 - P9 | P9 - 106 - 103 - 97 - 104 - P9 | P9 - 100 - 102 - 101 - 105 - P9
+  volta ao depósito em 908   dist. veículo 41, a pé 115, custo 1825
+veículo com 3 entregador(es):
+  parking 75: chega 85, sai 496   a pé: P75 - 896 - 888 - 898 - 899 - P75 | P75 - 897 - 894 - 892 - 889 - P75 | P75 - 893 - 895 - 890 - 891 - P75
+  parking 73: chega 555, sai 1011   a pé: P73 - 867 - 864 - 865 - 870 - P73 | P73 - 868 - 871 - 866 - 873 - P73 | P73 - 872 - 874 - 869 - 875 - P73
+  volta ao depósito em 1040   dist. veículo 59, a pé 96, custo 1986
+veículo com 3 entregador(es):
+  parking 11: chega 30, sai 465   a pé: P11 - 120 - 123 - 131 - 125 - P11 | P11 - 127 - 121 - 122 - 130 - P11 | P11 - 126 - 124 - 128 - 129 - P11
+  parking 14: chega 475, sai 892   a pé: P14 - 161 - 156 - 162 - 167 - P14 | P14 - 160 - 159 - 157 - 164 - P14 | P14 - 158 - 163 - 165 - 166 - P14
+  volta ao depósito em 932   dist. veículo 80, a pé 89, custo 2189
+veículo com 3 entregador(es):
+  parking 69: chega 47, sai 455   a pé: P69 - 825 - 823 - 817 - 816 - P69 | P69 - 822 - 824 - 818 - 826 - P69 | P69 - 819 - 827 - 820 - 821 - P69
+  parking 63: chega 478, sai 883   a pé: P63 - 747 - 750 - 744 - 745 - P63 | P63 - 746 - 755 - 752 - 753 - P63 | P63 - 754 - 749 - 751 - 748 - P63
+  volta ao depósito em 938   dist. veículo 110, a pé 73, custo 2473
+veículo com 3 entregador(es):
+  parking 57: chega 76, sai 484   a pé: P57 - 682 - 672 - 681 - 676 - P57 | P57 - 673 - 674 - 677 - 678 - P57 | P57 - 679 - 683 - 675 - 680 - P57
+  volta ao depósito em 496   dist. veículo 24, a pé 37, custo 1577
+veículo com 3 entregador(es):
+  parking 21: chega 169, sai 583   a pé: P21 - 251 - 240 - 249 - 247 - P21 | P21 - 241 - 243 - 250 - 242 - P21 | P21 - 244 - 245 - 248 - 246 - P21
+  parking 22: chega 622, sai 1033   a pé: P22 - 254 - 259 - 262 - 252 - P22 | P22 - 260 - 253 - 256 - 263 - P22 | P22 - 261 - 257 - 258 - 255 - P22
+  volta ao depósito em 1048   dist. veículo 33, a pé 83, custo 1713
+veículo com 3 entregador(es):
+  parking 1: chega 65, sai 494   a pé: P1 - 4 - 0 - 3 - 5 - P1 | P1 - 1 - 10 - 11 - 8 - P1 | P1 - 6 - 7 - 9 - 2 - P1
+  parking 7: chega 534, sai 942   a pé: P7 - 77 - 72 - 82 - 80 - P7 | P7 - 73 - 76 - 81 - 78 - P7 | P7 - 74 - 79 - 75 - 83 - P7
+  volta ao depósito em 962   dist. veículo 41, a pé 99, custo 1809
+veículo com 3 entregador(es):
+  parking 55: chega 171, sai 582   a pé: P55 - 657 - 654 - 648 - 651 - P55 | P55 - 655 - 658 - 649 - 653 - P55 | P55 - 650 - 652 - 659 - 656 - P55
+  parking 56: chega 632, sai 1031   a pé: P56 - 663 - 665 - 660 - 669 - P56 | P56 - 668 - 666 - 667 - 661 - P56 | P56 - 664 - 671 - 670 - 662 - P56
+  volta ao depósito em 1052   dist. veículo 45, a pé 82, custo 1832
+veículo com 3 entregador(es):
+  parking 47: chega 95, sai 512   a pé: P47 - 552 - 563 - 561 - 554 - P47 | P47 - 556 - 560 - 553 - 559 - P47 | P47 - 557 - 562 - 558 - 555 - P47
+  parking 53: chega 531, sai 924   a pé: P53 - 628 - 627 - 624 - 634 - P53 | P53 - 630 - 632 - 629 - 625 - P53 | P53 - 635 - 633 - 631 - 626 - P53
+  volta ao depósito em 946   dist. veículo 74, a pé 80, custo 2120
+veículo com 3 entregador(es):
+  parking 15: chega 99, sai 510   a pé: P15 - 174 - 171 - 177 - 168 - P15 | P15 - 179 - 178 - 169 - 172 - P15 | P15 - 170 - 176 - 175 - 173 - P15
+  parking 12: chega 567, sai 981   a pé: P12 - 141 - 132 - 139 - 134 - P12 | P12 - 136 - 133 - 138 - 137 - P12 | P12 - 140 - 142 - 143 - 135 - P12
+  volta ao depósito em 1020   dist. veículo 82, a pé 71, custo 2191
+veículo com 3 entregador(es):
+  parking 28: chega 31, sai 442   a pé: P28 - 330 - 331 - 327 - 324 - P28 | P28 - 328 - 334 - 325 - 333 - P28 | P28 - 326 - 335 - 332 - 329 - P28
+  parking 34: chega 479, sai 911   a pé: P34 - 402 - 403 - 407 - 396 - P34 | P34 - 397 - 404 - 401 - 400 - P34 | P34 - 406 - 405 - 399 - 398 - P34
+  volta ao depósito em 952   dist. veículo 82, a pé 110, custo 2230
+veículo com 3 entregador(es):
+  parking 67: chega 109, sai 505   a pé: P67 - 796 - 798 - 792 - 801 - P67 | P67 - 802 - 793 - 795 - 800 - P67 | P67 - 797 - 803 - 794 - 799 - P67
+  parking 66: chega 574, sai 991   a pé: P66 - 781 - 786 - 780 - 783 - P66 | P66 - 789 - 787 - 790 - 782 - P66 | P66 - 785 - 784 - 788 - 791 - P66
+  volta ao depósito em 1043   dist. veículo 107, a pé 73, custo 2443
+veículo com 3 entregador(es):
+  parking 8: chega 357, sai 783   a pé: P8 - 93 - 95 - 86 - 84 - P8 | P8 - 90 - 85 - 88 - 89 - P8 | P8 - 92 - 87 - 91 - 94 - P8
+  volta ao depósito em 799   dist. veículo 32, a pé 53, custo 1673
+veículo com 3 entregador(es):
+  parking 54: chega 262, sai 694   a pé: P54 - 639 - 637 - 636 - 643 - P54 | P54 - 644 - 638 - 640 - 646 - P54 | P54 - 647 - 645 - 641 - 642 - P54
+  volta ao depósito em 711   dist. veículo 34, a pé 61, custo 1701
+veículo com 3 entregador(es):
+  parking 6: chega 255, sai 699   a pé: P6 - 65 - 71 - 60 - 69 - P6 | P6 - 70 - 67 - 61 - 66 - P6 | P6 - 64 - 63 - 62 - 68 - P6
+  parking 2: chega 727, sai 1165   a pé: P2 - 21 - 12 - 14 - 15 - P2 | P2 - 19 - 13 - 23 - 18 - P2 | P2 - 20 - 22 - 17 - 16 - P2
+  volta ao depósito em 1183   dist. veículo 40, a pé 113, custo 1813
+veículo com 3 entregador(es):
+  parking 38: chega 68, sai 509   a pé: P38 - 449 - 452 - 455 - 444 - P38 | P38 - 453 - 447 - 448 - 445 - P38 | P38 - 451 - 446 - 454 - 450 - P38
+  parking 41: chega 541, sai 991   a pé: P41 - 482 - 480 - 487 - 490 - P41 | P41 - 486 - 489 - 481 - 484 - P41 | P41 - 485 - 491 - 488 - 483 - P41
+  volta ao depósito em 1012   dist. veículo 43, a pé 127, custo 1857
+veículo com 3 entregador(es):
+  parking 29: chega 87, sai 525   a pé: P29 - 336 - 341 - 343 - 342 - P29 | P29 - 344 - 337 - 347 - 338 - P29 | P29 - 339 - 346 - 340 - 345 - P29
+  parking 35: chega 567, sai 993   a pé: P35 - 414 - 419 - 408 - 409 - P35 | P35 - 411 - 418 - 416 - 410 - P35 | P35 - 412 - 413 - 415 - 417 - P35
+  volta ao depósito em 1033   dist. veículo 82, a pé 111, custo 2231
+veículo com 3 entregador(es):
+  parking 64: chega 353, sai 776   a pé: P64 - 758 - 762 - 763 - 756 - P64 | P64 - 766 - 759 - 764 - 757 - P64 | P64 - 761 - 765 - 760 - 767 - P64
+  volta ao depósito em 795   dist. veículo 38, a pé 42, custo 1722
+veículo com 3 entregador(es):
+  parking 25: chega 358, sai 778   a pé: P25 - 295 - 288 - 297 - 296 - P25 | P25 - 299 - 290 - 293 - 289 - P25 | P25 - 292 - 291 - 298 - 294 - P25
+  volta ao depósito em 798   dist. veículo 40, a pé 46, custo 1746
+veículo com 3 entregador(es):
+  parking 27: chega 200, sai 608   a pé: P27 - 319 - 321 - 312 - 315 - P27 | P27 - 313 - 320 - 318 - 323 - P27 | P27 - 316 - 314 - 322 - 317 - P27
+  parking 32: chega 665, sai 1100   a pé: P32 - 372 - 375 - 377 - 380 - P32 | P32 - 373 - 378 - 381 - 382 - P32 | P32 - 376 - 383 - 374 - 379 - P32
+  volta ao depósito em 1135   dist. veículo 78, a pé 81, custo 2161
+veículo com 3 entregador(es):
+  parking 16: chega 179, sai 590   a pé: P16 - 181 - 187 - 180 - 190 - P16 | P16 - 184 - 182 - 189 - 185 - P16 | P16 - 186 - 188 - 183 - 191 - P16
+  parking 10: chega 652, sai 1063   a pé: P10 - 114 - 110 - 112 - 108 - P10 | P10 - 113 - 111 - 119 - 109 - P10 | P10 - 117 - 115 - 118 - 116 - P10
+  volta ao depósito em 1100   dist. veículo 86, a pé 94, custo 2254
+veículo com 3 entregador(es):
+  parking 46: chega 186, sai 609   a pé: P46 - 541 - 540 - 548 - 549 - P46 | P46 - 546 - 544 - 542 - 550 - P46 | P46 - 547 - 551 - 543 - 545 - P46
+  parking 51: chega 651, sai 1080   a pé: P51 - 600 - 611 - 607 - 610 - P51 | P51 - 608 - 601 - 605 - 609 - P51 | P51 - 602 - 606 - 604 - 603 - P51
+  volta ao depósito em 1115   dist. veículo 81, a pé 101, custo 2211
+veículo com 3 entregador(es):
+  parking 40: chega 359, sai 773   a pé: P40 - 474 - 479 - 477 - 468 - P40 | P40 - 473 - 469 - 478 - 470 - P40 | P40 - 475 - 476 - 471 - 472 - P40
+  volta ao depósito em 794   dist. veículo 42, a pé 42, custo 1762
+veículo com 3 entregador(es):
+  parking 74: chega 173, sai 602   a pé: P74 - 876 - 880 - 883 - 884 - P74 | P74 - 882 - 877 - 885 - 887 - P74 | P74 - 881 - 879 - 878 - 886 - P74
+  volta ao depósito em 628   dist. veículo 52, a pé 50, custo 1870
+veículo com 3 entregador(es):
+  parking 71: chega 265, sai 688   a pé: P71 - 846 - 840 - 843 - 850 - P71 | P71 - 844 - 841 - 847 - 848 - P71 | P71 - 842 - 849 - 845 - 851 - P71
+  volta ao depósito em 720   dist. veículo 64, a pé 49, custo 1989
+veículo com 3 entregador(es):
+  parking 31: chega 283, sai 727   a pé: P31 - 362 - 365 - 360 - 369 - P31 | P31 - 363 - 371 - 361 - 370 - P31 | P31 - 368 - 366 - 364 - 367 - P31
+  parking 30: chega 751, sai 1165   a pé: P30 - 348 - 355 - 349 - 358 - P30 | P30 - 350 - 351 - 352 - 354 - P30 | P30 - 356 - 353 - 357 - 359 - P30
+  volta ao depósito em 1197   dist. veículo 80, a pé 93, custo 2193
+veículo com 3 entregador(es):
+  parking 45: chega 286, sai 688   a pé: P45 - 533 - 532 - 528 - 529 - P45 | P45 - 530 - 539 - 538 - 536 - P45 | P45 - 537 - 531 - 535 - 534 - P45
+  parking 59: chega 734, sai 1190   a pé: P59 - 702 - 696 - 698 - 707 - P59 | P59 - 697 - 703 - 705 - 699 - P59 | P59 - 700 - 701 - 704 - 706 - P59
+  volta ao depósito em 1210   dist. veículo 90, a pé 102, custo 2302
+veículo com 3 entregador(es):
+  parking 65: chega 203, sai 632   a pé: P65 - 771 - 775 - 779 - 768 - P65 | P65 - 778 - 769 - 776 - 770 - P65 | P65 - 773 - 774 - 772 - 777 - P65
+  parking 68: chega 668, sai 1082   a pé: P68 - 810 - 812 - 804 - 808 - P68 | P68 - 806 - 809 - 805 - 815 - P68 | P68 - 814 - 811 - 813 - 807 - P68
+  volta ao depósito em 1133   dist. veículo 108, a pé 111, custo 2491
+veículo com 3 entregador(es):
+  parking 20: chega 65, sai 476   a pé: P20 - 236 - 231 - 229 - 228 - P20 | P20 - 232 - 238 - 230 - 235 - P20 | P20 - 234 - 233 - 239 - 237 - P20
+  parking 24: chega 546, sai 957   a pé: P24 - 281 - 285 - 284 - 276 - P24 | P24 - 280 - 277 - 287 - 279 - P24 | P24 - 278 - 286 - 283 - 282 - P24
+  volta ao depósito em 974   dist. veículo 37, a pé 85, custo 1755
+veículo com 3 entregador(es):
+  parking 13: chega 384, sai 786   a pé: P13 - 150 - 154 - 144 - 149 - P13 | P13 - 147 - 145 - 153 - 152 - P13 | P13 - 148 - 151 - 155 - 146 - P13
+  volta ao depósito em 821   dist. veículo 70, a pé 33, custo 2033
+veículo com 3 entregador(es):
+  parking 70: chega 369, sai 777   a pé: P70 - 834 - 833 - 839 - 828 - P70 | P70 - 831 - 830 - 829 - 837 - P70 | P70 - 838 - 832 - 835 - 836 - P70
+  volta ao depósito em 812   dist. veículo 70, a pé 39, custo 2039
+veículo com 3 entregador(es):
+  parking 17: chega 278, sai 704   a pé: P17 - 192 - 195 - 203 - 200 - P17 | P17 - 199 - 201 - 196 - 193 - P17 | P17 - 202 - 194 - 198 - 197 - P17
+  volta ao depósito em 742   dist. veículo 76, a pé 43, custo 2103
+veículo com 3 entregador(es):
+  parking 33: chega 383, sai 788   a pé: P33 - 385 - 384 - 391 - 394 - P33 | P33 - 386 - 389 - 388 - 387 - P33 | P33 - 390 - 392 - 393 - 395 - P33
+  volta ao depósito em 827   dist. veículo 78, a pé 35, custo 2115
+veículo com 3 entregador(es):
+  parking 48: chega 385, sai 799   a pé: P48 - 564 - 571 - 575 - 568 - P48 | P48 - 569 - 574 - 570 - 565 - P48 | P48 - 566 - 567 - 572 - 573 - P48
+  volta ao depósito em 844   dist. veículo 90, a pé 44, custo 2244
+veículo com 3 entregador(es):
+  parking 50: chega 471, sai 888   a pé: P50 - 593 - 595 - 599 - 588 - P50 | P50 - 592 - 597 - 589 - 594 - P50 | P50 - 596 - 598 - 590 - 591 - P50
+  volta ao depósito em 933   dist. veículo 90, a pé 54, custo 2254
+veículo com 3 entregador(es):
+  parking 61: chega 293, sai 722   a pé: P61 - 724 - 720 - 725 - 727 - P61 | P61 - 730 - 722 - 721 - 723 - P61 | P61 - 729 - 731 - 726 - 728 - P61
+  volta ao depósito em 779   dist. veículo 114, a pé 57, custo 2497
+veículo com 3 entregador(es):
+  parking 60: chega 387, sai 819   a pé: P60 - 708 - 717 - 718 - 719 - P60 | P60 - 712 - 716 - 713 - 709 - P60 | P60 - 710 - 715 - 714 - 711 - P60
+  volta ao depósito em 877   dist. veículo 116, a pé 46, custo 2506
+veículo com 3 entregador(es):
+  parking 23: chega 261, sai 669   a pé: P23 - 268 - 264 - 275 - 270 - P23 | P23 - 266 - 271 - 274 - 265 - P23 | P23 - 269 - 267 - 273 - 272 - P23
+  parking 19: chega 732, sai 1164   a pé: P19 - 220 - 218 - 216 - 219 - P19 | P19 - 227 - 223 - 224 - 217 - P19 | P19 - 221 - 225 - 226 - 222 - P19
+  volta ao depósito em 1177   dist. veículo 35, a pé 102, custo 1752
+veículo com 3 entregador(es):
+  parking 37: chega 166, sai 568   a pé: P37 - 437 - 441 - 432 - 434 - P37 | P37 - 440 - 435 - 433 - 443 - P37 | P37 - 439 - 436 - 442 - 438 - P37
+  parking 43: chega 632, sai 1046   a pé: P43 - 505 - 515 - 509 - 504 - P43 | P43 - 508 - 506 - 511 - 507 - P43 | P43 - 513 - 514 - 510 - 512 - P43
+  volta ao depósito em 1068   dist. veículo 47, a pé 78, custo 1848
+veículo com 3 entregador(es):
+  parking 72: chega 458, sai 887   a pé: P72 - 859 - 852 - 862 - 856 - P72 | P72 - 858 - 863 - 860 - 853 - P72 | P72 - 854 - 855 - 861 - 857 - P72
+  volta ao depósito em 917   dist. veículo 60, a pé 47, custo 1947
+veículo com 3 entregador(es):
+  parking 49: chega 35, sai 485   a pé: P49 - 580 - 576 - 582 - 583 - P49 | P49 - 577 - 585 - 584 - 578 - P49 | P49 - 579 - 586 - 587 - 581 - P49
+  parking 52: chega 562, sai 967   a pé: P52 - 612 - 623 - 614 - 622 - P52 | P52 - 615 - 620 - 613 - 621 - P52 | P52 - 617 - 618 - 616 - 619 - P52
+  volta ao depósito em 1012   dist. veículo 91, a pé 109, custo 2319
+veículo com 3 entregador(es):
+  parking 36: chega 264, sai 705   a pé: P36 - 422 - 427 - 420 - 428 - P36 | P36 - 421 - 425 - 429 - 426 - P36 | P36 - 424 - 423 - 431 - 430 - P36
+  parking 44: chega 725, sai 1139   a pé: P44 - 518 - 516 - 524 - 525 - P44 | P44 - 517 - 527 - 522 - 520 - P44 | P44 - 521 - 523 - 526 - 519 - P44
+  volta ao depósito em 1164   dist. veículo 55, a pé 100, custo 1950
+OK: cada cluster visitado uma vez e custo conferido (92873)

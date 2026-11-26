@@ -1,0 +1,10 @@
+custo 17577
+veículo com 2 entregador(es): P5(dist=39, k=2)
+veículo com 3 entregador(es): P9(dist=29, k=3) -> P6(dist=28, k=2)
+veículo com 2 entregador(es): P8(dist=38, k=2)
+veículo com 2 entregador(es): P10(dist=24, k=2)
+veículo com 2 entregador(es): P3(dist=16, k=2)
+veículo com 2 entregador(es): P7(dist=28, k=2)
+veículo com 2 entregador(es): P2(dist=33, k=2)
+veículo com 2 entregador(es): P4(dist=27, k=2)
+veículo com 2 entregador(es): P1(dist=35, k=2)

@@ -1,0 +1,213 @@
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GIT VERSION RCSP: 
+GIT BRANCH: 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+VRPSolver v0.6.16, 10/11/2025, © Inria Bordeaux, France, vrpsolver.math.u-bordeaux.fr
+      Corresponds to the solver by Pessoa, Sadykov, Uchoa and Vanderbeck (2020)
+                 Paper: dx.doi.org/10.1007/s10107-020-01523-z
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GIT VERSION BAPCOD: a7cb21f19424236c9d0da5dcf94961797a519470
+GIT BRANCH: main
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   BaPCod v0.84, 10/11/2025, © Inria Bordeaux, France, bapcod.math.u-bordeaux.fr 
+           THIS CODE IS PROVIDED AS IS, USE IT AT YOUR OWN RISK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+--- MAIN PARAMETERS ---
+GlobalTimeLimitInTick = 360000
+GlobalTimeLimit = 3600
+ClockType = 0
+MaxNbOfBBtreeNodeTreated = 100000
+optimalityGapTolerance = 1e-06
+relOptimalityGapTolerance = 1e-09
+ApplyPreprocessing = false
+PreprocessVariablesLocalBounds = false
+treeSearchStrategy = 1
+OpenNodesLimit = 1000
+DEFAULTPRINTLEVEL = 0
+--- MIP SOLVER PARAMETERS ---
+solverName = CPLEX_SOLVER
+MipSolverMaxBBNodes = 2000000
+MipSolverMaxTime = 360000
+MipSolverMultiThread = 1
+--- COLUMN GENERATION PARAMETERS ---
+SolverSelectForMast = a
+  colGenSubProbSolMode = customSolver
+mastInitMode = localArtCol
+ArtVarPenaltyUpdateFactor = 2
+ArtVarMaxNbOfPenaltyUpdates = 5
+MaxNbOfStagesInColGenProcedure = 3
+GenerateProperColumns = false
+InsertAllGeneratedColumnsInFormRatherThanInPool = true
+InsertNewNonNegColumnsDirectlyInFormRatherThanInPool = true
+ColumnCleanupThreshold = 10000
+ColumnCleanupRatio = 0.66
+ReducedCostFixingThreshold = 0.9
+--- CUT GENERATION PARAMETERS ---
+MasterCuttingPlanesDepthLimit = 1000
+MaxNbOfCutGeneratedAtEachIter = 1000
+CutTailingOffThreshold = 0.015
+CutTailingOffCounterThreshold = 3
+CutCleanupThreshold = 1
+CutCleanupRatio = 0.66
+ColGenSpRelaxationImprovementPriority = 0
+--- STABILIZATION PARAMETERS ---
+colGenDualPriceSmoothingAlphaFactor = 1
+colGenDualPriceSmoothingBetaFactor = 0
+colGenStabilizationFunctionType = none
+colGenProximalStabilizationRule = undefined
+StabilFuncKappa = 1
+colGenStabilizationMaxTreeDepth = 10000
+StabilizationMinPhaseOfStage = 0
+--- PRIMAL HEURISTIC PARAMETERS ---
+UseInitialPrimalHeur = false
+MaxTimeForRestrictedMasterIpHeur = -1
+CallFrequencyOfRestrictedMasterIpHeur = 5
+MIPemphasisInRestrictedMasterIpHeur = 1
+PolishingAfterTimeInRestrictedMasterIpHeur = -1
+DivingHeurUseDepthLimit = -1
+CallFrequencyOfDivingHeur = 1
+LeastFractional
+Closest2RoundUp
+LeastGreedyCost
+LeastCost
+FixIntValBeforeRoundingHeur = true
+MaxNbOfCgIteDuringRh = 5000
+MaxLDSbreadth = 0
+MaxLDSdepth = 0
+DivingHeurStopsWithFirstFeasSol = false
+DivingHeurPreprocessBeforeChoosingVar = false
+StrongDivingCandidatesNumber = 1
+EvalAlgParamsInDiving = max#cand. = 1 max#cg.iters = 10000 min.lvl.sp.restr. = 1 min#cut.rounds = 0 max#cut.rounds = 0 red.cost.fix&enum. = false tree.size.ratio = 1
+LocalSearchHeurUseDepthLimit = -1
+LeastFractional
+Closest2RoundUp
+LeastGreedyCost
+LeastCost
+MaxFactorOfColFixedByLocalSearchHeur = 0.8
+MaxLocalSearchIterationCounter = 3
+--- STRONG BRANCHING PARAMETERS ---
+SimplifiedStrongBranchingParameterisation = true
+StrongBranchingPhaseOneCandidatesNumber = 100
+StrongBranchingPhaseOneTreeSizeEstimRatio = 0.2
+StrongBranchingPhaseTwoCandidatesNumber = 3
+StrongBranchingPhaseTwoTreeSizeEstimRatio = 0.02
+SafeDualBoundScaleFactor = -1
+StrongBranchingPhaseOne = max#cand. = 100 max#cg.iters = 0 min.lvl.sp.restr. = 0 min#cut.rounds = 0 max#cut.rounds = 0 red.cost.fix&enum. = false tree.size.ratio = 0.2
+StrongBranchingPhaseTwo = max#cand. = 3 max#cg.iters = 10000 min.lvl.sp.restr. = 1 min#cut.rounds = 0 max#cut.rounds = 0 red.cost.fix&enum. = false tree.size.ratio = 0.02
+StrongBranchingPhaseThree = max#cand. = 1 max#cg.iters = 10000 min.lvl.sp.restr. = 0 min#cut.rounds = 0 max#cut.rounds = 10000 red.cost.fix&enum. = true tree.size.ratio = 1
+StrongBranchingPhaseFour =not active
+--- DEBUG OUTPUT PARAMETERS ---
+printMasterPrimalSols = 0
+--- VRPSOLVER PARAMETERS ---
+RCSPstopCutGenTimeThresholdInPricing = 10
+RCSPhardTimeThresholdInPricing = 25
+RCSPredCostFixingTimeThreshold = 100
+RCSPnumberOfBucketsPerVertex = 25
+RCSPdynamicBucketSteps = 1
+RCSPuseBidirectionalSearch = 2
+RCSPapplyReducedCostFixing = 1
+RCSPmaxNumOfColsPerIteration = 30
+RCSPmaxNumOfColsPerExactIteration = 150
+RCSPmaxNumOfLabelsInEnumeration = 500000
+RCSPmaxNumOfLabelsInHeurEnumeration = 0
+RCSPmaxNumOfEnumeratedSolutions = 5000000
+RCSPmaxNumOfEnumSolutionsForMIP = 10000
+RCSPmaxNumOfEnumSolsForEndOfNodeMIP = 10000
+RCSPinitNGneighbourhoodSize = 8
+RCSPmaxNGneighbourhoodSize = 8
+RCSPrankOneCutsMaxNumRows = 5
+RCSPrankOneCutsMaxNumPerRound = 100
+RCSPrankOneCutsMemoryType = 0
+RCSPrankOneCutsLSnumIterations = 1000
+RCSPallowRoutesWithSameVerticesSet = true
+RCSPredCostFixingFalseGap = 0
+SafeDualBoundScaleFactor = -1
+RCSPmaxNumOfLabelsInHeurEnumeration = 0
+MaxNumEnumSolsInRestrictedMasterIpHeur = 5000
+
+prName & bcTimeMain \\ 
+New model incumbent solution 12025, TIME = 0h0m0s0t = 0
+RCSP solver info : size of non-robust cut bitmask in a label is 640 bits
+RCSP solver info: sparse network detected
+Bucket steps were recalculated for graph G_0 : [40, 48]
+RCSP solver info : non-symmetric case as the reverse arc for 0->10 does not exist
+Bidirectional border value is initialised to 100
+RCSP solver info : number of forw. reachable buckets / buck. strongly connected components is 60( 10.3093% ) / 60( 100% )
+RCSP solver info : number of back. reachable buckets / buck. strongly connected components is 86( 14.7766% ) / 86( 100% )
+RCSP solver info: std. label size is 64, ext. label size is 144
+RCSP solver info: sparse network detected
+Bucket steps were recalculated for graph G_1 : [40, 48]
+RCSP solver info : non-symmetric case as the reverse arc for 0->10 does not exist
+Bidirectional border value is initialised to 100
+RCSP solver info : number of forw. reachable buckets / buck. strongly connected components is 277( 23.6752% ) / 277( 100% )
+RCSP solver info : number of back. reachable buckets / buck. strongly connected components is 344( 29.4017% ) / 344( 100% )
+RCSP solver info: std. label size is 64, ext. label size is 144
+RCSP solver info: sparse network detected
+Bucket steps were recalculated for graph G_2 : [40, 48]
+RCSP solver info : non-symmetric case as the reverse arc for 0->10 does not exist
+Bidirectional border value is initialised to 100
+RCSP solver info : number of forw. reachable buckets / buck. strongly connected components is 564( 37.0079% ) / 564( 100% )
+RCSP solver info : number of back. reachable buckets / buck. strongly connected components is 527( 34.5801% ) / 527( 100% )
+RCSP solver info: std. label size is 64, ext. label size is 144
+Generating neighbourhoods for rank-1 cuts separation
+Building structures for 4- and 5-row rank-1 packing cut separation...done!
+lm-1Rank cuts separator: subproblem dependent rank-1 cuts memory will be used, as the vertices set is not the same in subproblems 
+Model is built TIME = 0h0m0s8t = 8
+************************************************************************************************
+**** BaB tree root node
+**** Local DB = -1e+12, global bounds : [ -1e+12 , 12025 ], TIME = 0h0m0s11t = 11
+**** 1 open nodes, 0 columns (0 active), 0 dyn. constrs. (0 active), 27 art. vars. (27 active)
+************************************************************************************************
+--------------------------------------------------------------------------
+BaPCod info : first we run the root node with rank-1 cuts with node memory
+--------------------------------------------------------------------------
+#<DWph=2> <it=  1> <et=0.13> <Mt= 0.00> <Spt= 0.00> <nCl= 20> <al=0.00> <DB=-1159951.0800> <Mlp=144300.1200> <PB=12025.01> 
+#<DWph=2> <it=  2> <et=0.13> <Mt= 0.00> <Spt= 0.00> <nCl=  2> <al=0.55> <DB=-784962.5736> <Mlp=27907.0120> <PB=12025.01> 
+<DWph=2> <it=  3> <et=0.14> <Mt= 0.00> <Spt= 0.00> <nCl=  0> <al=0.00> <DB=13601.0000> <Mlp=13601.0000> <PB=12025.01> 
+<DWph=1> <it=  4> <et=0.14> <Mt= 0.00> <Spt= 0.00> <nCl=  6> <al=0.35> <DB=-694499.6000> <Mlp=13601.0000> <PB=12025.01> 
+<DWph=1> <it=  5> <et=0.14> <Mt= 0.00> <Spt= 0.00> <nCl=  1> <al=0.35> <DB=-241934.4600> <Mlp=10416.0000> <PB=10416> 
+<DWph=1> <it=  6> <et=0.15> <Mt= 0.00> <Spt= 0.00> <nCl=  1> <al=0.00> <DB=10291.0000> <Mlp=10416.0000> <PB=10416> 
+<DWph=1> <it=  7> <et=0.16> <Mt= 0.00> <Spt= 0.00> <nCl=  0> <al=0.00> <DB=10411.0000> <Mlp=10411.0000> <PB=10411> 
+    RCSP exact solver info for graph G_0 : TT = 0.000115, pt = 7e-06, dt = 5.3e-05, ct = 1e-06, ndl = 97', bdl = 2', odl = 2', odf = 99', bsi = 8', bdch = 23', odch = 12', lcp = 0', #sols = 8
+    RCSP exact solver info for graph G_1 : TT = 0.000469, pt = 2.5e-05, dt = 0.00023, ct = 4e-06, ndl = 377', bdl = 110', odl = 46', odf = 514', bsi = 46', bdch = 539', odch = 95', lcp = 85', #sols = 46
+    RCSP exact solver info for graph G_2 : TT = 0.001052, pt = 4e-05, dt = 0.000558, ct = 8e-06, ndl = 1092', bdl = 327', odl = 90', odf = 1429', bsi = 145', bdch = 3843', odch = 897', lcp = 453', #sols = 145
+    RCSP exact solver info for graph G_0 : TT = 0.000107, pt = 6e-06, dt = 4.3e-05, ct = 2e-06, ndl = 97', bdl = 2', odl = 2', odf = 99', bsi = 8', bdch = 23', odch = 12', lcp = 0', #sols = 8
+    RCSP exact solver info for graph G_1 : TT = 0.000406, pt = 2.3e-05, dt = 0.000197, ct = 4e-06, ndl = 377', bdl = 110', odl = 46', odf = 514', bsi = 46', bdch = 539', odch = 95', lcp = 85', #sols = 46
+    RCSP exact solver info for graph G_2 : TT = 0.001088, pt = 5.5e-05, dt = 0.000538, ct = 6e-06, ndl = 1092', bdl = 327', odl = 90', odf = 1429', bsi = 145', bdch = 3843', odch = 897', lcp = 453', #sols = 145
+<DWph=0> <it=  8> <et=0.18> <Mt= 0.00> <Spt= 0.02> <nCl=150> <al=0.00> <DB=10411.0000> <Mlp=10411.0000> <PB=10411> 
+RCSP solver dynamic params and stats :  bidir.bord. = 105 aver.obdmd = 2.11765 aver.buck.num. = 17.1176
+@@ 1 0 10411 4.95e-05 5.4e-05 45.5939 0.18
+RCSP solver dynamic params and stats :  bidir.bord. = 105 aver.obdmd = 2.93617 aver.buck.num. = 12.4468
+@@ 1 0 10411 0.0002175 0.000234 49.8244 0.18
+RCSP solver dynamic params and stats :  bidir.bord. = 100 aver.obdmd = 3.22656 aver.buck.num. = 11.9062
+@@ 1 0 10411 0.000555 0.000566 47.7865 0.19
+ColGenEvalAlg final dual bound: 10411 (rounded: 10411)
+New model incumbent solution 10411, TIME = 0h0m0s19t = 19
+************************************************************************************************
+Search is finished, global bounds : [ 10411 , 10411 ], TIME = 0h0m0s22t = 22
+************************************************************************************************
+[32mBaPCod : solution defined.[00m
+statistics_cols: instance & :Optimal & cutoff & :bcRecRootDb & :bcTimeRootEval & :bcCountNodeProc & :bcRecBestDb & :bcRecBestInc & :bcTimeMain \\
+statistics: RC101_m8 & 1 & 12025.01 & 10411.00 & 0.19 & 1 & 10411.00 & 10411 & 0.23 \\
+Custo ótimo: 10411.0
+veículo com 3 entregador(es):
+  parking 10: chega 64, sai 139   a pé: P10 - 78 - 72 - 79 - P10 | P10 - 75 - 76 - 77 - 73 - 74 - P10
+  parking 8: chega 144, sai 204   a pé: P8 - 62 - 56 - 61 - P8 | P8 - 59 - 57 - 63 - P8 | P8 - 58 - 60 - P8
+  volta ao depósito em 235   dist. veículo 68, a pé 52, custo 2032
+veículo com 3 entregador(es):
+  parking 5: chega 79, sai 133   a pé: P5 - 36 - 32 - 37 - P5 | P5 - 34 - 33 - P5 | P5 - 38 - 35 - 39 - P5
+  parking 2: chega 141, sai 201   a pé: P2 - 13 - 15 - 9 - 8 - P2 | P2 - 10 - P2 | P2 - 12 - 11 - 14 - P2
+  volta ao depósito em 236   dist. veículo 77, a pé 33, custo 2103
+veículo com 3 entregador(es):
+  parking 9: chega 59, sai 116   a pé: P9 - 70 - 66 - 64 - P9 | P9 - 68 - 67 - 65 - P9 | P9 - 69 - 71 - P9
+  parking 7: chega 121, sai 200   a pé: P7 - 52 - 54 - 48 - 51 - P7 | P7 - 49 - 50 - 53 - 55 - P7
+  volta ao depósito em 233   dist. veículo 71, a pé 44, custo 2054
+veículo com 3 entregador(es):
+  parking 1: chega 50, sai 110   a pé: P1 - 0 - 3 - 4 - P1 | P1 - 1 - 5 - 7 - P1 | P1 - 2 - 6 - P1
+  parking 4: chega 114, sai 190   a pé: P4 - 29 - 26 - 24 - 30 - P4 | P4 - 27 - 28 - 25 - P4 | P4 - 31 - P4
+  volta ao depósito em 223   dist. veículo 67, a pé 53, custo 2023
+veículo com 3 entregador(es):
+  parking 3: chega 41, sai 105   a pé: P3 - 22 - 20 - 16 - 23 - P3 | P3 - 19 - 17 - 18 - P3 | P3 - 21 - P3
+  parking 6: chega 112, sai 200   a pé: P6 - 45 - 44 - 42 - 40 - P6 | P6 - 41 - 47 - 43 - 46 - P6
+  volta ao depósito em 238   dist. veículo 85, a pé 49, custo 2199
+OK: cada cluster visitado uma vez e custo conferido (10411)

@@ -59,10 +59,10 @@ Pasta `Complementares/VRPTWMD/` do WSL:
 |---|---|
 | `Instancias/Solomon_<tam>/` | 145 instâncias (5 tamanhos × 29: 10_40, 15_60, 15_85, 20_80, 25_125 = clusters_clientes), do [site do Munari](https://www.dep.ufscar.br/munari/vrptwmd/) |
 | `referencias.csv` | LB, UB e status de ótimo de Senna et al. (planilha `VRPTWMD2R_Results.xlsx`); 131 ótimas e 14 abertas |
-| `vrptwmd_parser.jl` | `read_vrptwmd(path)`: leitura, Floyd–Warshall e geração de padrões; auto-teste com a toy e as 145 |
+| `vrptwmd_parser.jl` | `read_vrptwmd(path; forca_bruta=false)`: leitura, Floyd–Warshall e geração de padrões (enumeração com corte; `forca_bruta=true` refaz a enumeração completa); auto-teste com a toy e as 145 |
 | `toy_vrptwmd.txt` | toy: 3 clusters, 8 clientes; ótimo 2918 por força bruta |
 | `vrptwmd_model.jl` | o modelo (roda uma instância; imprime veículos, horários e rotas a pé e confere o custo) |
-| `vrptwmd_batch.jl` | `julia vrptwmd_batch.jl [filtro] [limite_s]`: roda o modelo em todas, grava `resultados.csv` e `logs/<inst>.log` |
+| `vrptwmd_batch.jl` | `julia vrptwmd_batch.jl [filtro] [limite_s] [m]`: roda o modelo em todas, grava `resultados.csv` e `logs/<inst>.log`; com `m`, usa `referencias_m.csv`, `Instancias_m/`, `resultados_m.csv` e `logs_m/` |
 | `verifica_vrptwmd.py` | verificador independente: refaz horários, janelas, capacidade e custo a partir das rotas do log, sem padrões |
 
 ## Resultados
@@ -144,6 +144,56 @@ O nosso tempo é o do BaPCod (`bcTimeMain`) e não inclui a geração de padrõe
 As 5 melhorias são soluções viáveis, com o custo indicado, sob a convenção que reproduz os 131 ótimos. "Ótimo" vale para este modelo, ou seja, B&P do VRPSolver sobre os padrões não dominados.
 
 **Por que o VRPSolver vai tão bem aqui:** a parte difícil (rotas a pé com janelas) sai do pricing e vira um conjunto pequeno de padrões por cluster. O que sobra é um VRPTW com até 25 clusters, e o pricing com recursos fecha quase tudo na raiz. As instâncias C (clientes agrupados, janelas largas) são as que ramificam: muitos padrões ficam quase empatados.
+
+---
+
+## Grupos maiores (novembro de 2026)
+
+As instâncias de Senna têm no máximo 7 clientes por grupo, e todas fecham em segundos. Para achar o limite do método, refiz a enumeração dos padrões e gerei instâncias com grupos maiores.
+
+**Enumeração com corte.** A enumeração completa percorre todas as partições ordenadas (números de Lah: 322 560 com 8 clientes, 41,7 milhões com 10). A nova poda cada rota a pé parcial pela janela de tempo e pela dominância entre rotas parciais e só depois combina os blocos. Ela gera os mesmos $P_l$ que a completa nas 145 do benchmark, e os mesmos $\lvert P_l \rvert$ nas novas com $m = 8$ e $9$.
+
+**Instâncias.** `gera_grupos_grandes.py` segue as regras observadas nos 11 310 clientes do benchmark (abertura = a do parking; fechamento = o do parking + folga sorteada da instância base; deslocamento sorteado da base; demanda do parking repartida). Bases: C101, C104, R101, R104, RC101, RC104. Três levas, 72 instâncias:
+
+| Leva | Grupos $n$ | Clientes por grupo $m$ | Instâncias |
+|---|---|---|---|
+| 1 | 10 | 8, 9, 10, 12, 15 | 30 |
+| 2 | 25, 50 | 10, 12 | 24 |
+| 3 | 75, 100 | 10, 12 | 18 (repetidas descartadas; R1 e RC1 comportam menos grupos) |
+
+**UB de partida.** Hexaly 14.5, 600 s por instância, sobre os mesmos padrões (`exporta_padroes.jl` → `vrptwmd_hexaly.py`, solução conferida à parte). O UB do Hexaly + 0,01 é o valor de corte do VRPSolver. Limite de 3600 s.
+
+| Leva | Enumeração com corte | Maior $\lvert P_3 \rvert$ | VRPSolver |
+|---|---|---|---|
+| 1 | até 9,6 s ($m = 12$) e 657 s ($m = 15$); a completa leva até 255 s com $m = 9$ e estoura 22 GB com $m = 10$ | 170 | 30/30 ótimas, todas na raiz, ≤ 1,09 s |
+| 2 | até 52 s | 653 | 24/24 ótimas; a mais lenta, C104_n50_m12, 517 s |
+| 3 | até 84 s | 1 174 | 16/18 ótimas em 1 h; 14 na raiz em ≤ 8 s |
+
+O Hexaly serve de ponto de partida, mas não de referência: na leva 3, achou o ótimo em 2 das 18, e o VRPSolver reduz o custo em até 47,6 %. Com corte, o gargalo passa da enumeração para o BCP.
+
+**As duas que não fecharam em 1 h** (C104, janelas folgadas, 12 clientes por grupo) foram rodadas de novo sem o limite, com teto de 8 h (`GlobalTimeLimit = 28800` no `.cfg`) e o UB da rodada de 1 h + 0,01 como corte:
+
+| Instância | Clientes | Resultado | Tempo BaPCod | Nós | LB | UB | Memória |
+|---|---|---|---|---|---|---|---|
+| C104_n75_m12 | 900 | **ótimo 72 746** | 2 h 10 min | 3 121 | 71 989 → 72 746 (só nos minutos finais) | 73 457 → 72 746 | 1,6 GB |
+| C104_n100_m12 | 1 188 | **gap 2,1 % no teto** | 8 h | 10 625 | 97 503 (parado) | 99 636 → 99 617 | 2,7 GB |
+
+Nas duas, o que trava é o limitante inferior. Para grupos bem maiores, o caminho seria gerar as rotas a pé sob demanda, num segundo nível de pricing.
+
+**Arquivos novos:**
+
+| Caminho | Conteúdo |
+|---|---|
+| `gera_grupos_grandes.py` | gerador das três levas |
+| `Instancias_m/` | as 72 instâncias; `padroes/` e `hexaly/` com os dados exportados para o Hexaly e as soluções dele |
+| `exporta_padroes.jl`, `vrptwmd_hexaly.py` | exportação dos padrões e modelo no Hexaly |
+| `ub_hexaly.csv`, `ub_hexaly_calibracao.csv` | UBs do Hexaly (600 s) e a calibração com 60 s nas instâncias de Senna |
+| `referencias_m.csv`, `resultados_m.csv`, `logs_m/` | referências (UB do Hexaly), resultados e logs do VRPSolver |
+| `mede_enumeracao.jl`, `enumeracao_m.csv` | `julia mede_enumeracao.jl <arq> [bruta]`: tempo, memória e $\lvert P_l \rvert$ da enumeração |
+| `grafico_bounds.py` | `python grafico_bounds.py <saida.pdf> <log> [<log>…]`: LB e UB ao longo do tempo, um painel por log |
+| `logs_m/C104_n*_m12_semlimite_bounds.log` | extrato das rodadas sem limite (linhas `global bounds` e o final); os logs completos (31 e 82 MB) ficam fora do repositório |
+
+Para repetir uma rodada sem limite: no `vrptwmd_model.jl`, trocar a instância (linha 3) e o `ub` (linha 16), e usar um `.cfg` com `GlobalTimeLimit` maior.
 
 ---
 

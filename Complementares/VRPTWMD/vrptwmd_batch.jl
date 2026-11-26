@@ -5,26 +5,28 @@
 # Uso (na pasta VRPTWMD/):  julia vrptwmd_batch.jl [filtro] [limite_s]
 #   julia vrptwmd_batch.jl 10_40          # só as 29 do tamanho 10_40
 #   julia vrptwmd_batch.jl "" 3600        # todas as 145, até 1 h cada (padrão)
+#   julia vrptwmd_batch.jl "" 3600 m      # as 30 de Instancias_m/ (grupos grandes), UB do Hexaly em referencias_m.csv
 # Saída: resultados.csv, uma linha gravada ao fim de cada instância (as já presentes são puladas),
 #        logs/<instância>.log (saída completa do modelo e do BaPCod) e logs/<instância>.dot (árvore B&B).
 # No terminal fica só uma linha de resumo por instância.
 
 filtro = get(ARGS, 1, "")
 limite = parse(Int, get(ARGS, 2, "3600"))
+m_ = get(ARGS, 3, "") == "m"                              # grupos grandes: saídas com sufixo _m
 dir = @__DIR__
 modelo = read(joinpath(dir, "vrptwmd_model.jl"), String)
 cfg = joinpath(dir, "batch.cfg")
 write(cfg, read(joinpath(dir, "CVRP.cfg"), String) * "\nGlobalTimeLimit = $limite\n")
 
-saida = joinpath(dir, "resultados.csv")
+saida = joinpath(dir, m_ ? "resultados_m.csv" : "resultados.csv")
 isfile(saida) || write(saida, "instancia,tamanho,ref_LB,ref_UB,ref_otimo,raiz,LB,UB,otimo,nos,tempo_s,comparacao\n")
 feitas = Set(first.(split.(readlines(saida)[2:end], ",")))
-logs = mkpath(joinpath(dir, "logs"))
+logs = mkpath(joinpath(dir, m_ ? "logs_m" : "logs"))
 
-for linha in readlines(joinpath(dir, "referencias.csv"))[2:end]
+for linha in readlines(joinpath(dir, m_ ? "referencias_m.csv" : "referencias.csv"))[2:end]
     nome, tam, rlb, rub, rot = split(linha, ",")[1:5]
     (occursin(filtro, nome) && !(nome in feitas)) || continue
-    arq = joinpath(dir, "Instancias", "Solomon_$tam", "$nome.txt")
+    arq = m_ ? joinpath(dir, "Instancias_m", "$nome.txt") : joinpath(dir, "Instancias", "Solomon_$tam", "$nome.txt")
     log, dot = joinpath(logs, "$nome.log"), joinpath(logs, "$nome.dot")
     src = replace(modelo, r"^inst = .*$"m => "inst = read_vrptwmd(raw\"$arq\")",
                           r"^ub = .*$"m => "ub = $(parse(Float64, rub) + 0.01)",
